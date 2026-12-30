@@ -1,0 +1,37 @@
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+
+}
+
+#btn{
+    margin: 10px 10px;
+    padding: 5px 10px;
+    border-radius: 30px;
+
+}
+.container textarea{
+    height: 500px;
+    width: 500px;
+}

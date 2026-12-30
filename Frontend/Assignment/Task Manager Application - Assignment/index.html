@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A vanilla JavaScript task manager demonstrating DOM manipulation, events, and the browser rendering pipeline.">
+  <title>Task Manager | DOM Assignment</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">VANILLA JAVASCRIPT PROJECT</p>
+      <h1>Task Manager</h1>
+      <p class="subtitle">Plan your work. Track your progress. Understand the DOM.</p>
+    </div>
+    <button id="theme-toggle" class="button button-secondary" type="button" aria-pressed="false">
+      <span id="theme-icon" aria-hidden="true">🌙</span>
+      <span id="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <main class="page-content">
+    <section class="panel" aria-labelledby="create-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">GET STARTED</p>
+          <h2 id="create-heading">Create a task</h2>
+        </div>
+        <span id="form-mode" class="badge">New task</span>
+      </div>
+
+      <form id="form">
+        <div class="field">
+          <label for="title">Task title</label>
+          <input type="text" name="title" id="title" placeholder="e.g. Practise DOM manipulation" value="" required maxlength="120">
+          <small>Tip: give your task a clear, actionable title.</small>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select name="category" id="category" required>
+            <option value="" selected disabled>Choose a category</option>
+            <option value="IT">IT</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Personal">Personal</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button id="submit-button" class="button button-primary" type="submit">＋ Add task</button>
+          <button id="cancel-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="stats-grid" aria-label="Task statistics">
+      <article class="stat-card"><span class="stat-label">Total tasks</span><strong id="total-count">0</strong></article>
+      <article class="stat-card"><span class="stat-label">Pending</span><strong id="pending-count">0</strong></article>
+      <article class="stat-card"><span class="stat-label">Completed</span><strong id="completed-count">0</strong></article>
+    </section>
+
+    <section class="panel" aria-labelledby="tasks-heading">
+      <div class="section-heading task-heading">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2 id="tasks-heading">Your tasks</h2>
+        </div>
+        <button id="clear-all" class="button button-danger button-small" type="button">Clear all</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="field search-field">
+          <label for="search">Search tasks</label>
+          <input id="search" type="search" placeholder="Search by task title…">
+        </div>
+        <div class="field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="all">All categories</option>
+            <option value="IT">IT</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Personal">Personal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="complete">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="task-container" class="task-grid" aria-live="polite">
+        <!-- JavaScript creates task cards here. -->
+      </div>
+      <p id="empty-state" class="empty-state">No tasks yet. Add your first task above.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="attributes-heading">
+      <p class="eyebrow">DOM CONCEPT</p>
+      <h2 id="attributes-heading">Attributes vs. properties</h2>
+      <p class="section-description">Type in the input below, then compare its current <code>value</code> property with its original HTML <code>value</code> attribute.</p>
+      <div class="attribute-demo">
+        <label for="attribute-input">Try changing this value</label>
+        <input id="attribute-input" type="text" value="Original HTML value">
+        <button id="compare-values" class="button button-secondary" type="button">Compare values</button>
+      </div>
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <h3>input.value</h3>
+          <p>Current value property:</p>
+          <output id="property-output">Original HTML value</output>
+        </article>
+        <article class="comparison-card">
+          <h3>getAttribute("value")</h3>
+          <p>Original HTML attribute:</p>
+          <output id="attribute-output">Original HTML value</output>
+        </article>
+      </div>
+      <p class="hint">The property usually reflects the input's current live value. The attribute represents the value written in the HTML (the default value); typing does not automatically update that attribute.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="propagation-heading">
+      <p class="eyebrow">EVENTS</p>
+      <h2 id="propagation-heading">Event bubbling &amp; capturing</h2>
+      <p class="section-description">Open the browser console, then click either button to see the order in which event listeners run.</p>
+      <div id="grandparent" class="propagation-box grandparent">
+        <strong>Grandparent</strong>
+        <div id="parent" class="propagation-box parent">
+          <strong>Parent</strong>
+          <button id="propagation-child" class="button button-primary" type="button">Child button</button>
+        </div>
+      </div>
+      <div class="button-row">
+        <button id="run-bubbling" class="button button-secondary" type="button">Demonstrate bubbling</button>
+        <button id="run-capturing" class="button button-secondary" type="button">Demonstrate capturing</button>
+      </div>
+      <p class="hint">Bubbling travels from the target outward. Capturing travels from the outer ancestor toward the target.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="pipeline-heading">
+      <p class="eyebrow">BROWSER FUNDAMENTALS</p>
+      <h2 id="pipeline-heading">How the browser renders a page</h2>
+      <p class="section-description">A simplified view of how HTML and CSS are processed before pixels appear on screen.</p>
+      <div class="pipeline">
+        <article class="pipeline-card html-card"><span class="pipeline-number">01</span><h3>HTML source</h3><p>The browser receives HTML bytes.</p></article>
+        <div class="pipeline-arrow" aria-hidden="true">↓</div>
+        <article class="pipeline-card"><span class="pipeline-number">02</span><h3>Parsing &amp; tokenization</h3><p>Characters are tokenized into tags, attributes, and text; tokens are parsed into nodes.</p></article>
+        <div class="pipeline-arrow" aria-hidden="true">↓</div>
+        <article class="pipeline-card"><span class="pipeline-number">03</span><h3>DOM tree</h3><p>The browser builds a tree representing the document's structure and content.</p></article>
+        <div class="pipeline-branch">
+          <div class="branch-line"></div>
+          <article class="pipeline-card css-card"><span class="pipeline-number">CSS</span><h3>CSSOM tree</h3><p>CSS is parsed into rules describing how elements should be styled.</p></article>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">↓</div>
+        <article class="pipeline-card combined-card"><span class="pipeline-number">04</span><h3>DOM + CSSOM</h3><p>Structure and applicable style information are combined.</p></article>
+        <div class="pipeline-arrow" aria-hidden="true">↓</div>
+        <article class="pipeline-card render-card"><span class="pipeline-number">05</span><h3>Render tree</h3><p>The browser determines which visible elements and styles participate in rendering.</p></article>
+        <div class="pipeline-arrow" aria-hidden="true">↓</div>
+        <article class="pipeline-card final-card"><span class="pipeline-number">06</span><h3>Layout, paint &amp; composite</h3><p>The browser calculates geometry, paints visual layers, and composites them for display.</p></article>
+      </div>
+      <p class="hint">This is a simplified teaching model. Browsers can interleave parsing, styling, scripting, layout, and painting; the pipeline is not always a strictly one-way sequence.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="methods-heading">
+      <p class="eyebrow">ASSIGNMENT CHECKLIST</p>
+      <h2 id="methods-heading">DOM methods demonstrated</h2>
+      <p class="section-description">The source code uses the required DOM methods in practical interactions. Check the comments in <code>script.js</code> for each example.</p>
+      <div class="method-list">
+        <span>createElement()</span><span>createTextNode()</span><span>append()</span><span>prepend()</span>
+        <span>before()</span><span>after()</span><span>replaceWith()</span><span>remove()</span>
+        <span>getAttribute()</span><span>setAttribute()</span><span>removeAttribute()</span><span>hasAttribute()</span>
+        <span>dataset</span><span>classList</span><span>DocumentFragment</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Built with HTML, CSS, and vanilla JavaScript · No frameworks or libraries</footer>
+</body>
+</html>

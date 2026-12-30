@@ -1,0 +1,154 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  background-color: rgb(199, 201, 201);
+  padding: 0 30px;
+}
+#section-1 {
+  height: 100%;
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+  width: 100%;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav .icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icons i {
+  font-size: 30px;
+}
+
+.icons h1 {
+  font-size: 30px;
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+  width: 60%;
+  justify-content: center;
+}
+.links a {
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 400;
+  color: black;
+}
+.btns {
+  display: flex;
+  gap: 10px;
+}
+.btns button {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+}
+
+.btns :nth-child(2) {
+  background-color: black;
+  color: white;
+}
+
+.hero-div {
+  width: 100%;
+  height: calc(100% - 60px);
+  background-color: rgb(194, 189, 189);
+  border-radius: 20px;
+  display: flex;
+  overflow: hidden;
+  padding: 15px 30px;
+}
+
+.left .ratings {
+  display: flex;
+  padding: 5px 30px;
+  gap: 10px;
+  background-color: whitesmoke;
+  border-radius: 50px;
+  width: fit-content;
+  align-items: center;
+}
+.ratings i {
+  font-size: 25px;
+}
+.ratings .rating-text h3 {
+  font-size: 16px;
+}
+.rating-text span {
+  font-size: 12px;
+  opacity: 0.4;
+}
+.left h1 {
+  font-size: 100px;
+  line-height: 95px;
+  margin-top: 40px;
+  width: 95%;
+}
+
+
+.left .btns{
+  margin-top: 30px;
+}
+.left .btns button{
+  padding: 15px 40px;
+  border-radius: 40px;
+  font-size: 20px;
+}
+
+.left .btns button:nth-child(1){
+  background-color: #dadada;
+}
+.left .btns #right-arrow{
+  height: 25px;
+  width: 25px;
+  background-color: white;
+  border-radius: 50px;
+  color: black;
+}
+.left p {
+  font-size: 16px;
+  opacity: 0.8;
+  margin-top: 30px;
+}
+
+.left h3{
+  margin-top: 30px;
+}
+.logos{
+display: flex;
+gap: 20px;
+}
+.left .logos img {
+  height: 100px;
+}
+.hero-div .left {
+  height: 100%;
+  width: 50%;
+}
+.hero-div .right {
+  height: 100%;
+  width: 50%;
+  background-color: aqua;
+}

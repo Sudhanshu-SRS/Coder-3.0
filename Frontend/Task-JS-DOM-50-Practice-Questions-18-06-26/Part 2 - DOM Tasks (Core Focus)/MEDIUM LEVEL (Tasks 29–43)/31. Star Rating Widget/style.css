@@ -1,0 +1,25 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+#rating {
+  display: flex;
+  gap: 8px;
+}
+
+.star {
+  font-size: 40px;
+  color: gray;
+  cursor: pointer;
+}
+
+.star.active {
+  color: gold;
+}
